@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        BUILD_TARGET: api
+    container_name: cyberscore-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./configs:/app/configs
+      - ./logs:/app/logs
+      - ./site_generator:/app/site_generator
+      - ./templates:/app/templates
+      - ./public:/app/public
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: cyberscore-redis
+    ports:
+      - "6379:6379"
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        BUILD_TARGET: worker
+    container_name: cyberscore-worker
+    command: rq worker cyber_tasks --url redis://redis:6379/0
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./configs:/app/configs
+      - ./logs:/app/logs
+      - ./site_generator:/app/site_generator
+      - ./templates:/app/templates
+      - ./public:/app/public
+    depends_on:
+      - redis
+
+  bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    container_name: cyberscore-bot
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_BASE_URL=http://api:8000
+    volumes:
+      - ./bot:/app/bot
+    depends_on:
+      - redis
+      - api
+    restart: unless-stopped
+
+volumes:
+  redis_data:

@@ -1,0 +1,28 @@
+ {
+  "default": {
+    "org_description": "Киберспортивный портал с расписанием матчей"
+  },
+  "pages": {
+    "yesterday": {
+      "title": "{site_name} - Вчерашние матчи ({date})",
+      "description": "Результаты матчей за {date}",
+      "keywords": "киберспорт, матчи, результаты, {date}",
+      "og_title": "Вчерашние матчи - {site_name}",
+      "og_description": "Все результаты матчей за {date}"
+    },
+    "today": {
+      "title": "{site_name} - Матчи сегодня ({date})",
+      "description": "Расписание матчей на {date}",
+      "keywords": "киберспорт, матчи, расписание, {date}",
+      "og_title": "Матчи сегодня - {site_name}",
+      "og_description": "Live матчи и расписание на {date}"
+    },
+    "tomorrow": {
+      "title": "{site_name} - Матчи завтра ({date})",
+      "description": "Предстоящие матчи на {date}",
+      "keywords": "киберспорт, матчи, предстоящие, {date}",
+      "og_title": "Матчи завтра - {site_name}",
+      "og_description": "Ближайшие матчи на {date}"
+    }
+  }
+}

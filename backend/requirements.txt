@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+redis
+rq
+pydantic
+loguru
+python-dotenv
+requests
+jinja2
+aiogram
+aiohttp
+python bot/main.py
